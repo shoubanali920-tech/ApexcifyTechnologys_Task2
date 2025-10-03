@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator</title>
+    <style>
+    body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f0f0f0;
+    margin: 0;
+}
+
+.calculator {
+    background-color: #333;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    padding: 20px;
+    width: 300px;
+}
+
+#display {
+    width: calc(100% - 10px);
+    height: 50px;
+    background-color: #444;
+    color: #fff;
+    border: none;
+    font-size: 2em;
+    text-align: right;
+    padding: 5px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.button {
+    background-color: #28c5c2;
+    color: #fff;
+    border: none;
+    padding: 20px;
+    font-size: 1.5em;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.button:hover {
+    background-color: #2164ba;
+}
+
+.button.equals {
+    background-color: #f90;
+    grid-column: span 2;
+}
+
+.button.equals:hover {
+    background-color: #ffaa00;
+}
+
+.button.zero {
+    grid-column: span 2;
+}
+</head>
+</style>
+<body>
+    <div class="calculator">
+        <input type="text" id="display" readonly>
+        <div class="buttons">
+            <button class="button" onclick="clearDisplay()">C</button>
+            <button class="button" onclick="appendInput('/')">/</button>
+            <button class="button" onclick="appendInput('')"></button>
+            <button class="button" onclick="deleteLast()">DEL</button>
+
+            <button class="button" onclick="appendInput('7')">7</button>
+            <button class="button" onclick="appendInput('8')">8</button>
+            <button class="button" onclick="appendInput('9')">9</button>
+            <button class="button" onclick="appendInput('-')">-</button>
+
+            <button class="button" onclick="appendInput('4')">4</button>
+            <button class="button" onclick="appendInput('5')">5</button>
+            <button class="button" onclick="appendInput('6')">6</button>
+            <button class="button" onclick="appendInput('+')">+</button>
+
+            <button class="button" onclick="appendInput('1')">1</button>
+            <button class="button" onclick="appendInput('2')">2</button>
+            <button class="button" onclick="appendInput('3')">3</button>
+            <button class="button equals" onclick="calculateResult()">=</button>
+
+            <button class="button zero" onclick="appendInput('0')">0</button>
+            <button class="button" onclick="appendInput('.')">. </button>
+        </div>
+    </div>
+
+  <script>
+  let display = document.getElementById('display');
+let currentInput = '';
+
+function appendInput(value) {
+    currentInput += value;
+    display.value = currentInput;
+}
+
+function clearDisplay() {
+    currentInput = '';
+    display.value = '';
+}
+
+function deleteLast() {
+    currentInput = currentInput.slice(0, -1);
+    display.value = currentInput;
+}
+
+function calculateResult() {
+    try {
+        currentInput = eval(currentInput).toString();
+        display.value = currentInput;
+    } catch (error) {
+        display.value = 'Error';
+        currentInput = '';
+    }
+}
+</script>
+  </body>
+</html>
